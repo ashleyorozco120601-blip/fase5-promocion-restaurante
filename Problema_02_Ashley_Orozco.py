@@ -19,7 +19,7 @@ MENU = [
 
 
 def calcular_precio_final(categoria, precio_base):
-    """Devuelve el precio final según las condiciones de la promoción."""
+    """Calcula el precio final según las condiciones de la promoción."""
     if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PROMOCION:
         descuento = precio_base * TASA_DESCUENTO
         return round(precio_base - descuento, 2)
@@ -28,15 +28,18 @@ def calcular_precio_final(categoria, precio_base):
 
 
 def mostrar_informe(menu):
-    """Recorre la matriz y muestra los precios base y finales."""
+    """Recorre la matriz y muestra el precio base y final de cada producto."""
     print("INFORME DE PRECIOS DEL RESTAURANTE (COP)")
     print(f"{'Producto':<25} {'Precio base':>14} {'Precio final':>14}")
     print("-" * 55)
 
+    # Cambia los separadores para mostrar los precios como $30.000,00.
+    separadores = str.maketrans(",.", ".,")
+
     for nombre, categoria, precio_base in menu:
         precio_final = calcular_precio_final(categoria, precio_base)
-        base_formateada = f"${precio_base:,.2f}".translate(str.maketrans(",.", ".,"))
-        final_formateado = f"${precio_final:,.2f}".translate(str.maketrans(",.", ".,"))
+        base_formateada = f"${precio_base:,.2f}".translate(separadores)
+        final_formateado = f"${precio_final:,.2f}".translate(separadores)
         print(f"{nombre:<25} {base_formateada:>14} {final_formateado:>14}")
 
 
